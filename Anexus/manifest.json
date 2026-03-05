@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "Anexus - Bloqueador de Anuncios",
+  "version": "1.0.0",
+  "description": "Bloqueador de anuncios gratuito y premium con PayPal. Bloquea banners, pop-ups, videos y trackers.",
+  "author": "Anexus Team",
+  
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "tabs"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Anexus - Bloqueador de Anuncios",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "options_page": "options.html",
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "rule_resources": [
+    {
+      "id": "free_rules",
+      "enabled": true,
+      "path": "rules.json"
+    },
+    {
+      "id": "premium_rules",
+      "enabled": false,
+      "path": "rules_premium.json"
+    }
+  ]
+}
