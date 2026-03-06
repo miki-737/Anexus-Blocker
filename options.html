@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Configuration - Anexus</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .checkbox-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .label-text {
+      color: #555;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #999;
+      margin-left: 28px;
+      margin-top: -4px;
+      margin-bottom: 10px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .save-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .save-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .reset-button {
+      background: #f0f0f0;
+      color: #666;
+      border: 1px solid #ddd;
+    }
+
+    .reset-button:hover {
+      background: #e8e8e8;
+    }
+
+    .status-message {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .status-message.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+
+    .status-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #667eea;
+      padding: 16px;
+      border-radius: 6px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #1565c0;
+      line-height: 1.6;
+    }
+
+    .premium-section {
+      background: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .premium-section h3 {
+      color: #b45309;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Advanced Configuration of Anexus</h1>
+
+    <!-- Sección de Filtros -->
+    <div class="section">
+      <h2>Tipos de Anuncios a Bloquear</h2>
+      
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="blockAds" checked>
+          <span class="label-text">Banners y anuncios de texto</span>
+        </label>
+        <div class="description">Bloquea banners estáticos y anuncios de imagen en todas las páginas</div>
+      </div>
+
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="blockTrackers" checked>
+          <span class="label-text">Rastreadores y píxeles de seguimiento</span>
+        </label>
+        <div class="description">Evita que empresas de análisis rastreén tu navegación</div>
+      </div>
+
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="blockPopups" checked>
+          <span class="label-text">Pop-ups y modales</span>
+        </label>
+        <div class="description">Bloquea ventanas emergentes y cuadros de diálogo publicitarios</div>
+      </div>
+
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="blockVideos" checked>
+          <span class="label-text">Anuncios de video</span>
+        </label>
+        <div class="description">Bloquea prerolls, midrolls y anuncios pre-roll en YouTube y plataformas de video (Premium)</div>
+      </div>
+    </div>
+
+    <!-- Sección de Rendimiento -->
+    <div class="section">
+      <h2>Configuración de Rendimiento</h2>
+      
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="aggressiveBlocking" checked>
+          <span class="label-text">Bloqueo agresivo</span>
+        </label>
+        <div class="description">Bloquea más elementos (puede afectar algunos sitios web)</div>
+      </div>
+
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="enableLogging" id="enableLogging">
+          <span class="label-text">Habilitar registro de depuración</span>
+        </label>
+        <div class="description">Guarda registros en la consola para diagnóstico</div>
+      </div>
+
+      <div class="info-box">
+        💡 <strong>Consejo:</strong> Si una página se ve mal después de usar Anexus, 
+        desactiva el "Bloqueo agresivo" y recarga la página.
+      </div>
+    </div>
+
+    <!-- Sección de Apariencia -->
+    <div class="section">
+      <h2>Apariencia</h2>
+      
+      <div class="checkbox-group">
+        <label>
+          <span class="label-text">Tema:</span>
+        </label>
+        <label style="margin-left: 20px;">
+          <input type="radio" name="theme" value="light" id="themeLight">
+          Claro
+        </label>
+        <label style="margin-left: 20px;">
+          <input type="radio" name="theme" value="dark" id="themeDark" checked>
+          Oscuro
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <label>
+          <span class="label-text">Color de fondo:</span>
+          <input type="color" id="bgColor" value="#667eea">
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <label>
+          <span class="label-text">Color de botones:</span>
+          <input type="color" id="buttonColor" value="#667eea">
+        </label>
+      </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="button-group">
+      <button class="save-button" id="saveButton">✓ Guardar cambios</button>
+      <button class="reset-button" id="resetButton">↻ Valores por defecto</button>
+    </div>
+
+    <!-- Mensaje de estado -->
+    <div class="status-message" id="statusMessage"></div>
+
+    <!-- Información adicional -->
+    <div class="section" style="border-top: 1px solid #e0e0e0; margin-top: 30px; padding-top: 30px;">
+      <h2>Información</h2>
+      <p style="color: #666; line-height: 1.6;">
+        <strong>Versión:</strong> 1.0.0<br>
+        <strong>Desarrollador:</strong> Anexus Team<br>
+        <strong>Licencia:</strong> Gratuita (con opciones Premium)<br>
+        <strong>Soporte:</strong> <a href="https://anexus-blocker.ejemplo.com" style="color: #667eea;">https://anexus-blocker.ejemplo.com</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Elementos del DOM
+    const blockAds = document.getElementById('blockAds');
+    const blockTrackers = document.getElementById('blockTrackers');
+    const blockPopups = document.getElementById('blockPopups');
+    const blockVideos = document.getElementById('blockVideos');
+    const aggressiveBlocking = document.getElementById('aggressiveBlocking');
+    const enableLogging = document.getElementById('enableLogging');
+    const themeLight = document.getElementById('themeLight');
+    const themeDark = document.getElementById('themeDark');
+    const bgColor = document.getElementById('bgColor');
+    const buttonColor = document.getElementById('buttonColor');
+    const saveButton = document.getElementById('saveButton');
+    const resetButton = document.getElementById('resetButton');
+    const statusMessage = document.getElementById('statusMessage');
+
+    /**
+     * Cargar configuración al abrir
+     */
+    function loadSettings() {
+      chrome.storage.local.get(['settings'], (data) => {
+        if (data.settings) {
+          blockAds.checked = data.settings.blockAds ?? true;
+          blockTrackers.checked = data.settings.blockTrackers ?? true;
+          blockPopups.checked = data.settings.blockPopups ?? true;
+          blockVideos.checked = data.settings.blockVideos ?? true;
+          aggressiveBlocking.checked = data.settings.aggressiveBlocking ?? true;
+          enableLogging.checked = data.settings.enableLogging ?? false;
+          themeLight.checked = data.settings.theme === 'light';
+          themeDark.checked = data.settings.theme === 'dark' || !data.settings.theme;
+          bgColor.value = data.settings.bgColor || '#667eea';
+          buttonColor.value = data.settings.buttonColor || '#667eea';
+        }
+      });
+    }
+
+    /**
+     * Guardar configuración
+     */
+    saveButton.addEventListener('click', () => {
+      const settings = {
+        enabled: true,
+        blockAds: blockAds.checked,
+        blockTrackers: blockTrackers.checked,
+        blockPopups: blockPopups.checked,
+        blockVideos: blockVideos.checked,
+        aggressiveBlocking: aggressiveBlocking.checked,
+        enableLogging: enableLogging.checked,
+        theme: themeLight.checked ? 'light' : 'dark',
+        bgColor: bgColor.value,
+        buttonColor: buttonColor.value
+      };
+
+      chrome.storage.local.set({ settings }, () => {
+        showMessage('✓ Configuración guardada exitosamente', 'success');
+        
+        // Recargar todas las pestañas
+        chrome.tabs.query({}, (tabs) => {
+          tabs.forEach(tab => {
+            chrome.tabs.reload(tab.id);
+          });
+        });
+      });
+    });
+
+    /**
+     * Restaurar valores por defecto
+     */
+    resetButton.addEventListener('click', () => {
+      if (!confirm('¿Restaurar todos los valores a sus valores por defecto?')) return;
+
+      const defaultSettings = {
+        enabled: true,
+        blockAds: true,
+        blockTrackers: true,
+        blockPopups: true,
+        blockVideos: true,
+        aggressiveBlocking: true,
+        enableLogging: false,
+        theme: 'dark',
+        bgColor: '#667eea',
+        buttonColor: '#667eea'
+      };
+
+      blockAds.checked = defaultSettings.blockAds;
+      blockTrackers.checked = defaultSettings.blockTrackers;
+      blockPopups.checked = defaultSettings.blockPopups;
+      blockVideos.checked = defaultSettings.blockVideos;
+      aggressiveBlocking.checked = defaultSettings.aggressiveBlocking;
+      enableLogging.checked = defaultSettings.enableLogging;
+      themeLight.checked = defaultSettings.theme === 'light';
+      themeDark.checked = defaultSettings.theme === 'dark';
+      bgColor.value = defaultSettings.bgColor;
+      buttonColor.value = defaultSettings.buttonColor;
+
+      chrome.storage.local.set({ settings: defaultSettings }, () => {
+        showMessage('✓ Valores por defecto restaurados', 'success');
+      });
+    });
+
+    /**
+     * Mostrar mensaje de estado
+     */
+    function showMessage(message, type) {
+      statusMessage.textContent = message;
+      statusMessage.className = `status-message ${type}`;
+      
+      setTimeout(() => {
+        statusMessage.className = 'status-message';
+      }, 3000);
+    }
+
+    // Cargar configuración al abrir
+    loadSettings();
+  </script>
+</body>
+</html>

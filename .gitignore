@@ -1,0 +1,57 @@
+# Git Ignore para Anexus
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.env.local
+.env.*.local
+
+# Node (si usas herramientas de compilación)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs
+dist/
+build/
+*.zip
+
+# Chrome extension specific
+*.crx
+
+# Archivos de testeo local
+test-results/
+coverage/
+
+# Configuración personal
+personal-config.js
+paypal-keys.js
+
+# Logs
+logs/
+*.log
+
+# Archivos temporales
+temp/
+tmp/
+*.tmp
+
+# Lock files (opcional - incluir si trabajas en equipo)
+# package-lock.json
+# yarn.lock

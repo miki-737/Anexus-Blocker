@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anexus Ad Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Encabezado -->
+    <div class="header">
+      <h1>Anexus</h1>
+      <p class="subtitle">Ad Blocker</p>
+    </div>
+
+    <!-- Estado del bloqueador -->
+    <div class="status-section">
+      <div class="toggle-container">
+        <label class="toggle-label">Bloqueador activado</label>
+        <label class="switch">
+          <input type="checkbox" id="toggleSwitch" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Contador de anuncios -->
+    <div class="counter-section">
+      <div class="counter-box">
+        <div class="counter-number" id="blockCount">0</div>
+        <div class="counter-label">Anuncios bloqueados</div>
+      </div>
+      <button id="resetButton" class="reset-button">↺ Reiniciar</button>
+    </div>
+
+    <!-- Configuración -->
+    <div class="settings-section">
+      <h3>Opciones de bloqueo</h3>
+      
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="blockAds" checked>
+          <span class="checkbox-custom"></span>
+          <span>Banners y anuncios</span>
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="blockTrackers" checked>
+          <span class="checkbox-custom"></span>
+          <span>Rastreadores</span>
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="blockPopups" checked>
+          <span class="checkbox-custom"></span>
+          <span>Pop-ups</span>
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="blockVideos" checked>
+          <span class="checkbox-custom"></span>
+          <span>Anuncios de vídeo</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Información de suscripción -->
+    <div class="subscription-section">
+      <div id="trialStatus" class="trial-status" style="display: none;">
+        <div class="status-badge trial-badge">Período de Prueba</div>
+        <p class="trial-info">Tienes <span id="trialDays">30</span> días restantes de prueba gratuita.</p>
+      </div>
+      <div id="premiumStatus" class="premium-status">
+        <div class="status-badge free-badge">Versión Gratuita</div>
+        <p class="premium-info">Desbloquea anuncios avanzados, informes detallados y más.</p>
+      </div>
+    </div>
+
+    <!-- Botón de PayPal -->
+    <button id="paypalButton" class="paypal-button">
+      💳 Actualizar a Premium
+    </button>
+
+    <!-- Botones de pie -->
+    <div class="footer-buttons">
+      <button id="settingsButton" class="footer-button" title="Configuración">
+        ⚙️ Ajustes
+      </button>
+      <button id="supportButton" class="footer-button" title="Soporte">
+        ❓ Soporte
+      </button>
+      <button id="reviewButton" class="footer-button" title="Valorar">
+        ⭐ Valorar
+      </button>
+    </div>
+
+    <!-- Modal de confirmación de pago -->
+    <div id="paymentModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Actualizar a Premium</h2>
+        
+        <div class="premium-features">
+          <h3>Características Premium:</h3>
+          <ul>
+            <li>✓ Bloqueo avanzado de YouTube Y redes sociales</li>
+            <li>✓ Sin límites en contador</li>
+            <li>✓ Informes de privacidad detallados</li>
+            <li>✓ Prioridad en nuevas funciones</li>
+            <li>✓ Soporte VIP</li>
+          </ul>
+        </div>
+
+        <div class="pricing">
+          <p class="price">$4.99 USD</p>
+          <p class="price-note">Pago único de por vida</p>
+        </div>
+
+        <div class="payment-info">
+          <p>Métodos de pago disponibles: PayPal, tarjetas de crédito y débito.</p>
+          <p>Serás redirigido a PayPal para completar el pago.</p>
+          <p class="small-text">Después del pago, tu cuenta Premium se activará automáticamente.</p>
+        </div>
+
+        <div class="modal-buttons">
+          <button id="confirmPayment" class="confirm-button">
+            Ir a PayPal
+          </button>
+          <button id="closeModal" class="cancel-button">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
